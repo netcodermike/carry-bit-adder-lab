@@ -1,0 +1,17 @@
+# Carry Bit Adder Lab
+
+Step through binary addition to inspect carry bits, unsigned wraparound, and signed overflow.
+
+[Open the browser app](https://surfingcoder.com/apps/carry-bit-adder-lab/)
+
+![Browser capture of the working app](docs/demo.webp)
+
+Enter each operand as the unsigned decimal value of its bit pattern. Next bit reveals one column starting with the least significant bit. When the register is complete, the inspector reports carry-out and signed overflow separately. A leading one in two’s complement has negative weight.
+
+## Run locally
+
+From the repository root, run `python -m http.server 8000` and open [localhost:8000](http://localhost:8000/). All inputs are processed in the browser.
+
+## Verify
+
+Run `node --test` with Node.js 22 or newer.
