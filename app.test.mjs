@@ -26,3 +26,16 @@ test('rejects values that do not fit', () => {
   assert.throws(() => addBits(16, 0, 4), RangeError);
   assert.throws(() => addBits(-1, 0, 4), RangeError);
 });
+
+test('adding a carry-in preserves bit chaining and detects both overflow modes', () => {
+  const signed = n => n >= 8 ? n - 16 : n;
+  for (let a = 0; a < 16; a += 1) for (let b = 0; b < 16; b += 1) {
+    const sum = addBits(a, b, 4, 1);
+    assert.equal(sum.rows[0].incoming, 1);
+    assert.equal(sum.result, (a + b + 1) % 16);
+    assert.equal(sum.carry, Number(a + b + 1 >= 16));
+    const exact = signed(a) + signed(b) + 1;
+    assert.equal(sum.signedOverflow, exact < -8 || exact > 7);
+  }
+  assert.throws(() => addBits(0, 0, 4, 2), RangeError);
+});

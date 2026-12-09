@@ -10,6 +10,8 @@ Enter each operand as the unsigned decimal value of its bit pattern. Next bit re
 
 ## Run locally
 
+Enable **Carry-in of 1** to model the incoming carry from a less significant register. The lanes show it at bit zero so you can compare unsigned wraparound and two's-complement overflow.
+
 From the repository root, run `python -m http.server 8000` and open [localhost:8000](http://localhost:8000/). All inputs are processed in the browser.
 
 ## Verify
